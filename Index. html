@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELORA STORE | Style Beyond Trends</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F5F2EB;
+            --bg-secondary: #EAE4D7;
+            --bg-card: #FFFFFF;
+            --text-dark: #141414;
+            --text-muted: #66635B;
+            --accent: #141414;
+            --accent-hover: #333333;
+            --border: #DCD6C8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Announcement Bar */
+        .marquee-bar {
+            background-color: var(--text-dark);
+            color: var(--bg-primary);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(245, 242, 235, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--text-dark);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-btn {
+            background: none;
+            border: 1px solid var(--text-dark);
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-btn:hover {
+            background: var(--text-dark);
+            color: var(--bg-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            align-items: center;
+            min-height: 82vh;
+            padding: 60px 5%;
+            gap: 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 5vw, 4.8rem);
+            line-height: 1.08;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 440px;
+            margin-bottom: 36px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--text-dark);
+            color: var(--bg-primary);
+            padding: 16px 34px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: 1px solid var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--text-dark);
+        }
+
+        .hero-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            align-items: center;
+        }
+
+        .showcase-item {
+            background: var(--bg-secondary);
+            padding: 25px 15px;
+            border-radius: 4px;
+            text-align: center;
+            transition: transform 0.4s ease;
+        }
+
+        .showcase-item:nth-child(2) {
+            transform: translateY(-25px);
+            background: #DFD8C8;
+        }
+
+        .showcase-item:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Interactive Studio Customizer (Inspired by Image 1) */
+        .studio-section {
+            padding: 90px 5%;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .studio-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .studio-preview {
+            background: var(--bg-primary);
+            border-radius: 8px;
+            padding: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 440px;
+            border: 1px solid var(--border);
+        }
+
+        .studio-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            background: var(--bg-card);
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+        }
+
+        .studio-details h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .studio-price {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            color: var(--text-muted);
+        }
+
+        .selector-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .color-swatches {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            outline: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        .swatch.active {
+            transform: scale(1.15);
+            border: 2px solid #fff;
+            outline: 2px solid var(--text-dark);
+        }
+
+        .size-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .size-btn {
+            width: 46px;
+            height: 42px;
+            background: transparent;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .size-btn.active, .size-btn:hover {
+            background: var(--text-dark);
+            color: #fff;
+            border-color: var(--text-dark);
+        }
+
+        /* Catalog Section */
+        .catalog {
+            padding: 90px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .catalog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .catalog-header h2 {
+            font-size: 2.6rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 8px 18px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--text-dark);
+            color: var(--bg-primary);
+            border-color: var(--text-dark);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+        }
+
+        .product-img-box {
+            background: var(--bg-secondary);
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .product-category-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background: var(--bg-primary);
+            padding: 4px 10px;
+        }
+
+        .product-info {
+            padding: 22px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+        }
+
+        .product-info p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .product-price {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .add-btn {
+            background: var(--text-dark);
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-btn:hover {
+            background: #444;
+        }
+
+        /* Custom Commission Section */
+        .commission {
+            background-color: var(--bg-secondary);
+            padding: 90px 5%;
+            border-top: 1px solid var(--border);
+        }
+
+        .commission-box {
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .commission-box h2 {
+            font-size: 2.5rem;
+            margin-bottom: 14px;
+        }
+
+        .commission-box p {
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        .commission-form {
+            display: grid;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--text-dark);
+        }
+
+        /* Slide-out Cart Drawer */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 200;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .cart-overlay.open {
+            display: block;
+            opacity: 1;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: var(--bg-primary);
+            z-index: 201;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: right 0.35s ease;
+            border-left: 1px solid var(--border);
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .cart-item-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .cart-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text-dark);
+            color: #fff;
+            padding: 12px 26px;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            z-index: 300;
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--bg-primary);
+            padding: 60px 5% 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #2C2C2C;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.6rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand p {
+            color: #A09D95;
+            max-width: 340px;
+            font-size: 0.9rem;
+        }
+
+        .footer-col h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 16px;
+            color: #A09D95;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul a {
+            color: var(--bg-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #A09D95;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .hero, .studio-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Announcement Marquee -->
+    <div class="marquee-bar">
+        <div class="marquee-content">
+            VELORA STORE &bull; WORLDWIDE SHIPPING ON ALL APPAREL &bull; INSTANT DIGITAL DOWNLOADS &bull; CUSTOM BRANDING & GRAPHIC DESIGN AVAILABLE &bull; VELORA STORE &bull; WORLDWIDE SHIPPING ON ALL APPAREL &bull; INSTANT DIGITAL DOWNLOADS &bull; CUSTOM BRANDING & GRAPHIC DESIGN AVAILABLE &bull;
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">VELORA</a>
+        <ul class="nav-links">
+            <li><a href="#featured">Featured Drop</a></li>
+            <li><a href="#catalog">Collection</a></li>
+            <li><a href="#custom">Custom Design</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="cart-btn" onclick="toggleCart()">
+                Bag (<span id="cart-count">0</span>)
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div>
+            <span class="hero-tag">Velora Essentials &bull; 2026 Collection</span>
+            <h1>Style Beyond Trends</h1>
+            <p>Minimalist streetwear, curated digital assets, and bespoke graphic design crafted for modern creators.</p>
+            <a href="#catalog" class="btn-primary">Shop Collection &rarr;</a>
+        </div>
+
+        <!-- 3-Item Visual Showcase Inspired by Image 3 -->
+        <div class="hero-showcase">
+            <div class="showcase-item">
+                <!-- Sand Hoodie SVG -->
+                <svg viewBox="0 0 200 220" width="100%" height="180">
+                    <path d="M60,35 Q100,15 140,35 L175,65 L160,155 L142,150 L142,195 L58,195 L58,150 L40,155 L25,65 Z" fill="#D5CCB8" stroke="#B8AE99" stroke-width="2"/>
+                    <path d="M75,35 Q100,60 125,35" fill="none" stroke="#B8AE99" stroke-width="2"/>
+                    <text x="100" y="95" font-family="Playfair Display, serif" font-size="12" fill="#7D7565" text-anchor="middle" letter-spacing="2">VELORA</text>
+                    <path d="M75,140 L125,140 L132,185 L68,185 Z" fill="#C9BFA9"/>
+                </svg>
+                <p style="font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:8px;">Sand Hoodie</p>
+            </div>
+
+            <div class="showcase-item">
+                <!-- Obsidian Overshirt SVG -->
+                <svg viewBox="0 0 200 220" width="100%" height="190">
+                    <path d="M65,30 L100,42 L135,30 L175,60 L162,155 L144,152 L144,198 L56,198 L56,152 L38,155 L25,60 Z" fill="#1D1E20"/>
+                    <line x1="100" y1="42" x2="100" y2="198" stroke="#333" stroke-width="1.5"/>
+                    <rect x="68" y="72" width="22" height="26" fill="none" stroke="#333" stroke-width="1.2"/>
+                    <rect x="110" y="72" width="22" height="26" fill="none" stroke="#333" stroke-width="1.2"/>
+                </svg>
+                <p style="font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:8px;">Noir Jacket</p>
+            </div>
+
+            <div class="showcase-item">
+                <!-- Stone Jacket SVG -->
+                <svg viewBox="0 0 200 220" width="100%" height="180">
+                    <path d="M65,30 L100,42 L135,30 L175,60 L162,155 L144,152 L144,198 L56,198 L56,152 L38,155 L25,60 Z" fill="#C7C2B8" stroke="#ACA69B" stroke-width="1.5"/>
+                    <line x1="100" y1="42" x2="100" y2="198" stroke="#ACA69B" stroke-width="1.5"/>
+                </svg>
+                <p style="font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:8px;">Stone Coat</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Product Customizer (Inspired by Image 1) -->
+    <section id="featured" class="studio-section">
+        <div class="studio-grid">
+            <div class="studio-preview">
+                <span class="studio-badge">Interactive Preview</span>
+                <svg id="custom-hoodie-svg" viewBox="0 0 240 260" width="280" height="300">
+                    <!-- Hood -->
+                    <path d="M78,42 Q120,12 162,42 L152,65 Q120,48 88,65 Z" fill="#4A5D73" class="hoodie-fill" style="transition: fill 0.35s ease;"/>
+                    <!-- Body & Sleeves -->
+                    <path d="M78,42 L162,42 L212,82 L192,190 L168,185 L168,235 L72,235 L72,185 L48,190 L28,82 Z" fill="#586E87" class="hoodie-main" style="transition: fill 0.35s ease;"/>
+                    <!-- Drawstrings -->
+                    <line x1="108" y1="56" x2="108" y2="95" stroke="#EAE4D7" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="132" y1="56" x2="132" y2="95" stroke="#EAE4D7" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Kangaroo Pocket -->
+                    <path d="M88,165 L152,165 L160,222 L80,222 Z" fill="rgba(0,0,0,0.08)"/>
+                    <!-- Minimal Chest Print -->
+                    <text x="120" y="118" font-family="Playfair Display, serif" font-size="13" fill="rgba(255,255,255,0.75)" text-anchor="middle" letter-spacing="3">VELORA</text>
+                </svg>
+            </div>
+
+            <div class="studio-details">
+                <span class="hero-tag">Premium Editorial Drop</span>
+                <h2>Velora Heavyweight Hoodie</h2>
+                <p class="studio-price">$45.00 USD</p>
+                <p style="color: var(--text-muted); margin-bottom: 24px;">Crafted from 420gsm organic cotton fleece with a relaxed boxy silhouette. Select your preferred colorway and size below.</p>
+
+                <span class="selector-label">Color: <span id="selected-color-name" style="font-weight:400;">Slate Blue</span></span>
+                <div class="color-swatches">
+                    <div class="swatch active" style="background:#586E87;" onclick="changeHoodieColor('#586E87', '#4A5D73', 'Slate Blue', this)"></div>
+                    <div class="swatch" style="background:#D5CCB8;" onclick="changeHoodieColor('#D5CCB8', '#BFB5A0', 'Warm Sand', this)"></div>
+                    <div class="swatch" style="background:#232528;" onclick="changeHoodieColor('#232528', '#161719', 'Obsidian Black', this)"></div>
+                    <div class="swatch" style="background:#556254;" onclick="changeHoodieColor('#556254', '#434E42', 'Forest Olive', this)"></div>
+                </div>
+
+                <span class="selector-label">Size</span>
+                <div class="size-options">
+                    <button class="size-btn" onclick="selectSize('S', this)">S</button>
+                    <button class="size-btn active" onclick="selectSize('M', this)">M</button>
+                    <button class="size-btn" onclick="selectSize('L', this)">L</button>
+                    <button class="size-btn" onclick="selectSize('XL', this)">XL</button>
+                </div>
+
+                <button class="btn-primary" style="width:100%; justify-content:center;" onclick="addCustomHoodieToCart()">
+                    Add to Bag &mdash; $45.00
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Product Catalog -->
+    <section id="catalog" class="catalog">
+        <div class="catalog-header">
+            <div>
+                <span class="hero-tag">Curated Storefront</span>
+                <h2>Shop All Releases</h2>
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-btn active" onclick="filterProducts('all', this)">All Items</button>
+                <button class="filter-btn" onclick="filterProducts('apparel', this)">Apparel</button>
+                <button class="filter-btn" onclick="filterProducts('digital', this)">Digital Assets</button>
+                <button class="filter-btn" onclick="filterProducts('stickers', this)">Stickers & Prints</button>
+            </div>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card" data-category="apparel">
+                <div class="product-img-box">
+                    <span class="product-category-tag">Apparel</span>
+                    <svg viewBox="0 0 180 180" width="150" height="150">
+                        <path d="M55,30 Q90,45 125,30 L165,55 L150,90 L132,82 L132,160 L48,160 L48,82 L30,90 L15,55 Z" fill="#1A1A1A"/>
+                        <text x="90" y="88" font-family="Playfair Display, serif" font-size="11" fill="#F5F2EB" text-anchor="middle" letter-spacing="2">VELORA</text>
+                    </svg>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Signature Minimalist Tee</h3>
+                        <p>100% combed ring-spun cotton t-shirt with high-density chest typography.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$24.00</span>
+                        <button class="add-btn" onclick="addToCart('Signature Minimalist Tee', 24)">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card" data-category="digital">
+                <div class="product-img-box">
+                    <span class="product-category-tag">Digital Download</span>
+                    <svg viewBox="0 0 180 180" width="140" height="140">
+                        <rect x="30" y="25" width="120" height="130" rx="6" fill="#FFFFFF" stroke="#141414" stroke-width="2"/>
+                        <line x1="48" y1="52" x2="110" y2="52" stroke="#141414" stroke-width="3"/>
+                        <line x1="48" y1="72" x2="132" y2="72" stroke="#999" stroke-width="2"/>
+                        <line x1="48" y1="88" x2="125" y2="88" stroke="#999" stroke-width="2"/>
+                        <rect x="48" y="108" width="84" height="28" fill="#F5F2EB"/>
+                    </svg>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>All-in-One Notion Workspace</h3>
+                        <p>Complete digital planner for students, designers, and entrepreneurs. Instant access.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$12.00</span>
+                        <button class="add-btn" onclick="addToCart('All-in-One Notion Workspace', 12)">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card" data-category="stickers">
+                <div class="product-img-box">
+                    <span class="product-category-tag">Stickers</span>
+                    <svg viewBox="0 0 180 180" width="145" height="145">
+                        <circle cx="75" cy="80" r="38" fill="#141414"/>
+                        <text x="75" y="84" font-family="Playfair Display, serif" font-size="11" fill="#F5F2EB" text-anchor="middle">VLR.</text>
+                        <rect x="85" y="85" width="65" height="45" rx="8" fill="#FFFFFF" stroke="#141414" stroke-width="2" transform="rotate(-8 110 105)"/>
+                        <text x="116" y="112" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141414" text-anchor="middle" transform="rotate(-8 110 105)">EST. 2026</text>
+                    </svg>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Aesthetic Vinyl Sticker Pack (10x)</h3>
+                        <p>Matte weatherproof die-cut stickers for laptops, notebooks, and water bottles.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$9.00</span>
+                        <button class="add-btn" onclick="addToCart('Aesthetic Vinyl Sticker Pack', 9)">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card" data-category="digital">
+                <div class="product-img-box">
+                    <span class="product-category-tag">Digital Asset</span>
+                    <svg viewBox="0 0 180 180" width="145" height="145">
+                        <polygon points="90,28 150,138 30,138" fill="none" stroke="#141414" stroke-width="2.5"/>
+                        <circle cx="90" cy="102" r="22" fill="#D5CCB8"/>
+                    </svg>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>50+ Vector Design Elements Pack</h3>
+                        <p>High-resolution SVG & PNG streetwear graphics ready for print-on-demand brands.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$19.00</span>
+                        <button class="add-btn" onclick="addToCart('50+ Vector Design Elements Pack', 19)">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Design Inquiry Section -->
+    <section id="custom" class="commission">
+        <div class="commission-box">
+            <span class="hero-tag">Velora Design Studio</span>
+            <h2>Commission Custom Artwork</h2>
+            <p>Looking for a custom brand logo, streetwear graphic, or digital product design? Send your project details directly to our studio.</p>
+
+            <form class="commission-form" onsubmit="submitCustomOrder(event)">
+                <div class="form-row">
+                    <input type="text" id="client-name" placeholder="Your Name" required>
+                    <input type="email" id="client-email" placeholder="Your Email Address" required>
+                </div>
+                <select id="service-type" required>
+                    <option value="">Select Service Type...</option>
+                    <option value="Custom Apparel / T-Shirt Graphic">Custom Apparel / T-Shirt Graphic ($35+)</option>
+                    <option value="Brand Identity & Logo Design">Brand Identity & Logo Design ($50+)</option>
+                    <option value="Social Media & Merch Kit">Social Media & Merch Kit ($40+)</option>
+                    <option value="Other Custom Project">Other Custom Project</option>
+                </select>
+                <textarea id="project-details" rows="4" placeholder="Describe your idea, style preferences, and deadline..." required></textarea>
+                <button type="submit" class="btn-primary" style="justify-content:center;">Send Project Request &rarr;</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>VELORA STORE</h3>
+                <p>Independent apparel & digital design studio by Adam El Abassi. Crafted for quality, minimalism, and everyday function.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#featured">Featured Hoodie</a></li>
+                    <li><a href="#catalog">All Products</a></li>
+                    <li><a href="#custom">Custom Commissions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:elabassia144@gmail.com">elabassia144@gmail.com</a></li>
+                    <li><a href="https://adamelabbassi.cv">adamelabbassi.cv</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Velora Store (adamelabbassi.cv). All rights reserved.</span>
+            <span>Worldwide Shipping &bull; Secure Direct Checkout</span>
+        </div>
+    </footer>
+
+    <!-- Slide-out Shopping Bag -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div>
+            <div class="cart-header">
+                <h3 class="serif">Your Bag</h3>
+                <button class="close-cart" onclick="toggleCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p style="color:var(--text-muted); text-align:center; margin-top:40px;">Your bag is currently empty.</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="btn-primary" style="width:100%; justify-content:center;" onclick="checkoutViaEmail()">
+                Complete Order via Email &rarr;
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">Added to your bag</div>
+
+    <script>
+        let cart = [];
+        let selectedHoodieColor = 'Slate Blue';
+        let selectedHoodieSize = 'M';
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        function changeHoodieColor(mainColor, hoodColor, colorName, el) {
+            document.querySelector('.hoodie-main').style.fill = mainColor;
+            document.querySelector('.hoodie-fill').style.fill = hoodColor;
+            document.getElementById('selected-color-name').textContent = colorName;
+            selectedHoodieColor = colorName;
+
+            document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function selectSize(size, el) {
+            selectedHoodieSize = size;
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function addCustomHoodieToCart() {
+            const itemName = `Velora Heavyweight Hoodie (${selectedHoodieColor} / ${selectedHoodieSize})`;
+            addToCart(itemName, 45);
+        }
+
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Added: ${name}`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countEl.textContent = totalQty;
+            totalEl.textContent = `$${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '<p style="color:var(--text-muted); text-align:center; margin-top:40px;">Your bag is currently empty.</p>';
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map((item, idx) => `
+                <div class="cart-item">
+                    <div>
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-meta">Qty: ${item.qty} &times; $${item.price.toFixed(2)}</div>
+                    </div>
+                    <button onclick="removeFromCart(${idx})" style="background:none; border:none; color:#999; cursor:pointer; font-size:0.8rem; text-decoration:underline;">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-overlay').classList.toggle('open');
+            document.getElementById('cart-drawer').classList.toggle('open');
+        }
+
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function checkoutViaEmail() {
+            if (cart.length === 0) {
+                showToast('Your bag is empty!');
+                return;
+            }
+            const orderLines = cart.map(item => `- ${item.name} (x${item.qty}): $${(item.price * item.qty).toFixed(2)}`).join('%0D%0A');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0).toFixed(2);
+            const subject = encodeURIComponent('New Order - Velora Store');
+            const body = `Hello Velora Store,%0D%0A%0D%0AI would like to place the following order:%0D%0A%0D%0A${orderLines}%0D%0A%0D%0ATotal: $${total}%0D%0A%0D%0APlease send payment and shipping instructions.`;
+            window.location.href = `mailto:elabassia144@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        function submitCustomOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value;
+            const email = document.getElementById('client-email').value;
+            const service = document.getElementById('service-type').value;
+            const details = document.getElementById('project-details').value;
+
+            const subject = encodeURIComponent(`Custom Design Request: ${service}`);
+            const body = encodeURIComponent(`Client Name: ${name}\nClient Email: ${email}\nService Requested: ${service}\n\nProject Details:\n${details}`);
+            window.location.href = `mailto:elabassia144@gmail.com?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
